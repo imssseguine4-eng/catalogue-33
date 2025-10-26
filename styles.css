@@ -1,0 +1,383 @@
+/* ---
+Theme: Retro / Vintage
+Font: Playfair Display & Merriweather (Serif)
+--- */
+
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Playfair+Display:wght@700&display=swap');
+
+:root {
+    --primary-color: #7D5A50; /* Warm Brown */
+    --accent-color: #B4846C; /* Lighter Brown */
+    --background-color: #FDF8F0; /* Parchment Cream */
+    --surface-color: #FFFBF5; /* Lighter Cream */
+    --text-color: #433E3E; /* Dark Charcoal */
+    --text-muted-color: #6E6666; /* Muted Brown */
+    --border-color: #D3C5B5; /* Sepia Border */
+    --font-family-heading: 'Playfair Display', serif;
+    --font-family-body: 'Merriweather', serif;
+    --transition-speed: 0.3s ease;
+    --border-radius: 3px;
+}
+
+/* --- General Resets & Defaults --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family-body);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-family-heading);
+    font-weight: 700;
+    color: var(--primary-color);
+    margin-bottom: 1.25rem;
+    line-height: 1.3;
+}
+
+h1 { font-size: 3rem; }
+h2 { font-size: 2.2rem; }
+h3 { font-size: 1.6rem; }
+
+p {
+    margin-bottom: 1.5rem;
+}
+
+a {
+    color: var(--accent-color);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color var(--transition-speed);
+}
+
+a:hover, a:focus {
+    color: var(--primary-color);
+    text-decoration: underline;
+}
+
+ul, ol {
+    margin-bottom: 1.5rem;
+    padding-left: 25px;
+}
+
+li {
+    margin-bottom: 0.75rem;
+}
+
+/* --- Header & Navigation --- */
+.site-header {
+    background-color: var(--background-color);
+    padding: 1.5rem 0;
+    border-bottom: 2px solid var(--border-color);
+    width: 100%;
+}
+
+.site-header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.site-title {
+    font-family: var(--font-family-heading);
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+.site-title:hover {
+    text-decoration: none;
+}
+
+.main-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2rem;
+}
+
+.main-nav a {
+    text-decoration: none;
+    font-size: 1rem;
+    color: var(--text-muted-color);
+    font-weight: 700;
+    padding-bottom: 5px;
+    border-bottom: 2px solid transparent;
+    transition: color var(--transition-speed), border-color var(--transition-speed);
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+    color: var(--primary-color);
+    border-bottom-color: var(--accent-color);
+    text-decoration: none;
+}
+
+/* --- Main Content Layout --- */
+.main-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+}
+
+@media (min-width: 992px) {
+    .main-layout {
+        grid-template-columns: 2.5fr 1fr;
+    }
+}
+
+/* --- Hero Section (Homepage) --- */
+.hero {
+    text-align: center;
+    padding: 3rem 1rem;
+    margin-bottom: 3rem;
+    border-bottom: 2px solid var(--border-color);
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+}
+
+.hero p {
+    font-size: 1.2rem;
+    max-width: 700px;
+    margin: 1rem auto 0;
+    color: var(--text-muted-color);
+}
+
+/* --- Blog Articles Section --- */
+.articles-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+}
+
+.article-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    transition: box-shadow var(--transition-speed), transform var(--transition-speed);
+}
+
+.article-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+}
+
+.article-card-content {
+    padding: 2rem;
+}
+
+.article-card h3 a {
+    text-decoration: none;
+}
+
+.read-more-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-weight: 700;
+}
+
+/* --- Single Article Page --- */
+.article-header {
+    margin-bottom: 2rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid var(--border-color);
+}
+.article-header h1 {
+    font-size: 2.8rem;
+}
+.article-meta {
+    font-size: 0.9rem;
+    color: var(--text-muted-color);
+    font-style: italic;
+}
+
+/* --- Sidebar Widgets --- */
+.widget {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    padding: 1.5rem;
+    border-radius: var(--border-radius);
+    margin-bottom: 2rem;
+}
+
+.widget-title {
+    font-family: var(--font-family-heading);
+    font-size: 1.4rem;
+    margin-top: 0;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.widget ul {
+    list-style: none;
+    padding: 0;
+}
+
+.widget ul li a {
+    display: block;
+    padding: 0.5rem 0;
+    color: var(--text-muted-color);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color var(--transition-speed), padding-left var(--transition-speed);
+}
+
+.widget ul li a:hover {
+    color: var(--primary-color);
+    padding-left: 10px;
+    text-decoration: none;
+}
+
+/* --- Call to Action --- */
+.cta-section {
+    background-color: var(--surface-color);
+    border: 2px dashed var(--accent-color);
+    color: var(--text-color);
+    padding: 2.5rem;
+    text-align: center;
+    margin: 3rem 0;
+    border-radius: var(--border-radius);
+}
+
+.cta-section .read-more-link {
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    padding: 0.8rem 1.8rem;
+    border-radius: var(--border-radius);
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
+}
+.cta-section .read-more-link:hover {
+    background-color: var(--accent-color);
+    transform: scale(1.05);
+}
+
+
+/* --- Contact Form --- */
+.contact-form .form-group {
+    margin-bottom: 1.5rem;
+}
+
+.contact-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    border: 1px solid var(--border-color);
+    border-radius: var(--border-radius);
+    font-family: var(--font-family-body);
+    font-size: 1rem;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 5px var(--border-color);
+}
+
+.contact-form button {
+    cursor: pointer;
+    border: none;
+    font-weight: 700;
+    font-family: var(--font-family-body);
+    background-color: var(--primary-color);
+    color: var(--background-color);
+    padding: 0.9rem 2rem;
+    font-size: 1rem;
+    border-radius: var(--border-radius);
+    transition: background-color var(--transition-speed);
+}
+.contact-form button:hover {
+    background-color: var(--accent-color);
+}
+
+/* --- Footer --- */
+.site-footer {
+    padding: 3rem 0;
+    margin-top: 2rem;
+    background-color: var(--surface-color);
+    border-top: 2px solid var(--border-color);
+}
+
+.site-footer .container {
+    text-align: center;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    margin-bottom: 1rem;
+    padding: 0;
+}
+
+.footer-links a {
+    color: var(--text-muted-color);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.footer-links a:hover {
+    color: var(--primary-color);
+}
+
+.copyright {
+    font-size: 0.9rem;
+    color: var(--text-muted-color);
+    margin-top: 1rem;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    body {
+        font-size: 16px;
+    }
+    .site-header .container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .main-nav ul {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+    h1 { font-size: 2.5rem; }
+    .hero h1 { font-size: 2.8rem; }
+    h2 { font-size: 1.8rem; }
+    .hero { padding: 2.5rem 1rem;}
+}
